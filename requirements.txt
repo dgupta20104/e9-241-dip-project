@@ -3,4 +3,5 @@
 numpy==2.4.6
 opencv-python==5.1.0.95
 matplotlib==3.11.2
-torch==2.14.1          # src/model/ only
+torch==2.14.1          # recognition model: src/model/ + pipeline step 4 (so also the app)
+streamlit==1.68.0      # web app (app.py) only

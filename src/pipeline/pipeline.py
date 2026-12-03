@@ -149,8 +149,11 @@ def run_pipeline(image_path, save=True, weights=DEFAULT_WEIGHTS):
     step2_binary coordinates, "crop": line image trimmed to its ink columns,
     "latex": the model's LaTeX for that line}.
     `weights`: model checkpoint used in step 4 (loaded once, then reused).
+    `image_path` (str or Path): a relative path is taken from the project root, so the
+    CLI works from any folder; an absolute path (e.g. an upload that app.py saved
+    to a temp folder) is used as it is.
     """
-    image_path = Path("/Users/dgupta/IISc/SEM 1/DIP/Project/" + image_path)
+    image_path = ROOT / image_path         # ROOT / "/abs/x.png" -> "/abs/x.png"
     if not image_path.is_file():
         raise FileNotFoundError(f"Image not found: {image_path}")
 
