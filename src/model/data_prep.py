@@ -22,7 +22,7 @@ Record fields (`<split>.jsonl`):
     drawn), missing_refs (traceDataRef ids with no trace, skipped).
 
 Boxes are half-open `[y0, y1, x0, x1]` in image pixels (same convention as
-`crop_line` in src/line_segmentation.py) and include the stroke radius, so thin
+`crop_line` in src/pipeline/line_segmentation.py) and include the stroke radius, so thin
 symbols like `-` get a real height. Note: `run_adaptive` resizes to height
 1000, so scale boxes by 1000 / height before comparing with pipeline output.
 

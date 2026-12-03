@@ -1,7 +1,7 @@
 """Step 1b — Adaptive (local) Otsu thresholding, written from scratch.
 
 Otsu's threshold is computed on block x block windows centred on a grid
-(stride = block // 2), using `otsu_threshold` from `src/thresholding.py`,
+(stride = block // 2), using `otsu_threshold` from `src/pipeline/thresholding.py`,
 and bilinearly interpolated to a per-pixel threshold map T; a pixel is ink
 if  I <= T. Otsu always splits a window in two, so a window counts only if
 its class means differ by >= C and the dark class is a minority
@@ -23,7 +23,7 @@ import math
 import cv2
 import numpy as np
 
-from src.thresholding import otsu_binarize, otsu_threshold
+from src.pipeline.thresholding import otsu_binarize, otsu_threshold
 
 
 def odd(n):

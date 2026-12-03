@@ -22,11 +22,11 @@ Steps implemented:
 Add each new step as a `step_*` function below and call it in `run_pipeline`.
 
 Usage:
-    from src.pipeline import run_pipeline
+    from src.pipeline.pipeline import run_pipeline
     results = run_pipeline("data/photos/xyz.jpg")
 
     # or from the project root:
-    python -m src.pipeline data/photos/xyz.jpg
+    python -m src.pipeline.pipeline data/photos/xyz.jpg
 """
 
 import sys
@@ -34,13 +34,13 @@ from pathlib import Path
 
 import cv2
 
-ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:          # allow `python src/pipeline.py` / IDE Run button
+ROOT = Path(__file__).resolve().parents[2]   # project root (src/pipeline/pipeline.py -> ../..)
+if str(ROOT) not in sys.path:          # allow `python src/pipeline/pipeline.py` / IDE Run button
     sys.path.insert(0, str(ROOT))
 
-from src.adaptive_thresholding import run_adaptive  # noqa: E402
-from src.skew_correction import deskew  # noqa: E402
-from src.line_segmentation import crop_line, segment_lines  # noqa: E402
+from src.pipeline.adaptive_thresholding import run_adaptive  # noqa: E402
+from src.pipeline.skew_correction import deskew  # noqa: E402
+from src.pipeline.line_segmentation import crop_line, segment_lines  # noqa: E402
 from src.model.predict import DEFAULT_WEIGHTS, load_model, predict_crops  # noqa: E402
 
 OUTPUTS = ROOT / "outputs" / "pipeline"

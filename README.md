@@ -12,7 +12,9 @@ Handwritten mathematical expression recognition on the CROHME 2019 dataset.
 ├── docs/             # Proposal, reports, references
 ├── notebooks/        # Jupyter notebooks for exploration
 ├── outputs/          # Saved models, figures, logs, results
-├── src/              # Source code
+├── src/
+│   ├── pipeline/     # Classical DIP steps (thresholding, deskew, line segmentation) + pipeline.py
+│   └── model/        # Recognition model (data prep, vocab, network, train, predict)
 ├── requirements.txt
 └── README.md
 ```
